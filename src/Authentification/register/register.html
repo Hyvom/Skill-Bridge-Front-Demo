@@ -1,0 +1,145 @@
+<div class="page">
+  <!-- Blurred background -->
+  <img class="bg-image" src="images/register_image_1.png" alt="" aria-hidden="true">
+  <div class="bg-overlay"></div>
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a href="/" class="brand">
+      <img class="brand__logo" src="images/logo.png" alt="SkillBridge.IN logo">
+    </a>
+
+    <div class="topbar__right">
+      <span class="topbar__hint">Already a member?</span>
+      <a href="/login" class="btn-outline">
+        Login <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <a href="/" class="back">
+      <span class="back__icon"><i class="fa-solid fa-arrow-left"></i></span>
+      Back to Home
+    </a>
+
+    <section class="card">
+      <!-- LEFT: image slideshow -->
+      <aside class="gallery">
+        <img class="slide slide--1" src="images/register_image_1.png" alt="Students learning together">
+        <img class="slide slide--2" src="images/register_image_2.png" alt="Collaboration at work">
+        <img class="slide slide--3" src="images/register_image_3.png" alt="Career growth">
+        <img class="slide slide--4" src="images/register_image_4.png" alt="Connecting talent and business">
+
+        <div class="gallery__shade"></div>
+
+        <div class="gallery__caption">
+          <h2>Where skills meet opportunity</h2>
+          <p>Learn, grow and get hired, or find the right talent for your business.</p>
+          <div class="dots">
+            <span class="dot dot--1"></span>
+            <span class="dot dot--2"></span>
+            <span class="dot dot--3"></span>
+            <span class="dot dot--4"></span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: form -->
+      <div class="form-panel">
+        <form class="form" novalidate>
+          <h1 class="form__title reveal" style="--i:0">Create your account</h1>
+          <p class="form__subtitle reveal" style="--i:1">A little about you. A world of possibilities ahead.</p>
+
+          <p class="label reveal" style="--i:2">Join SkillBridge as a</p>
+          <div class="roles reveal" style="--i:3" role="radiogroup" aria-label="Account type">
+            <label class="role">
+              <input type="radio" name="role" value="student" checked>
+              <span class="role__card">
+                <i class="fa-solid fa-graduation-cap role__icon"></i>
+                <span class="role__text">
+                  <strong>Student</strong>
+                  <small>Learn &amp; find work</small>
+                </span>
+                <span class="role__radio"></span>
+              </span>
+            </label>
+
+            <label class="role">
+              <input type="radio" name="role" value="business">
+              <span class="role__card">
+                <i class="fa-solid fa-briefcase role__icon"></i>
+                <span class="role__text">
+                  <strong>Business</strong>
+                  <small>Connect &amp; hire</small>
+                </span>
+                <span class="role__radio"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="field reveal" style="--i:4">
+            <label class="label" for="fullName">Full name</label>
+            <div class="input">
+              <i class="fa-regular fa-user"></i>
+              <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+            </div>
+          </div>
+
+          <div class="field reveal" style="--i:5">
+            <label class="label" for="email">Email address</label>
+            <div class="input">
+              <i class="fa-regular fa-envelope"></i>
+              <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="row reveal" style="--i:6">
+            <div class="field">
+              <label class="label" for="password">Password</label>
+              <div class="input">
+                <i class="fa-solid fa-lock"></i>
+                <input id="password" type="password" placeholder="Create a password" autocomplete="new-password">
+                <button type="button" class="eye" aria-label="Show password">
+                  <i class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="confirmPassword">Confirm password</label>
+              <div class="input">
+                <i class="fa-solid fa-lock"></i>
+                <input id="confirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password">
+                <button type="button" class="eye" aria-label="Show password">
+                  <i class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="hint reveal" style="--i:7">Use at least 8 characters, including a number and a symbol.</p>
+
+          <label class="terms reveal" style="--i:8">
+            <input type="checkbox" name="terms">
+            <span class="terms__box"></span>
+            <span class="terms__text">
+              I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy.</a>
+            </span>
+          </label>
+
+          <button type="submit" class="btn-primary reveal" style="--i:9">
+            <span>Create Account</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <p class="login-line reveal" style="--i:10">
+            Already have an account? <a href="/login">Login</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
