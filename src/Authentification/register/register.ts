@@ -1,9 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-register',
-  styleUrl: './register.css',
+  imports: [],
   templateUrl: './register.html',
+  styleUrl: './register.css'
 })
-export class Register {}
+export class Register {
+  showPassword = signal(false);
+  showConfirmPassword = signal(false);
+
+  togglePassword() {
+    this.showPassword.update(v => !v);
+  }
+
+  toggleConfirmPassword() {
+    this.showConfirmPassword.update(v => !v);
+  }
+}

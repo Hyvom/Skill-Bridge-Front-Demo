@@ -1,6 +1,6 @@
 <div class="page">
   <!-- Blurred background -->
-  <img class="bg-image" src="images/register_image_1.png" alt="" aria-hidden="true">
+  <img class="bg-image" src="images/register_image_1.jpg" alt="" aria-hidden="true">
   <div class="bg-overlay"></div>
   <span class="blob blob-1"></span>
   <span class="blob blob-2"></span>
@@ -80,14 +80,26 @@
             </label>
           </div>
 
-          <div class="field reveal" style="--i:4">
-            <label class="label" for="fullName">Full name</label>
-            <div class="input">
-              <i class="fa-regular fa-user"></i>
-              <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+          <!-- Name + Surname -->
+          <div class="row reveal" style="--i:4">
+            <div class="field">
+              <label class="label" for="firstName">Name</label>
+              <div class="input">
+                <i class="fa-regular fa-user"></i>
+                <input id="firstName" type="text" placeholder="Enter your name" autocomplete="given-name">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="lastName">Surname</label>
+              <div class="input">
+                <i class="fa-regular fa-id-badge"></i>
+                <input id="lastName" type="text" placeholder="Enter your surname" autocomplete="family-name">
+              </div>
             </div>
           </div>
 
+          <!-- Email -->
           <div class="field reveal" style="--i:5">
             <label class="label" for="email">Email address</label>
             <div class="input">
@@ -96,14 +108,83 @@
             </div>
           </div>
 
+          <!-- Birthdate + Phone -->
           <div class="row reveal" style="--i:6">
+            <div class="field">
+              <label class="label" for="birthdate">Birthdate</label>
+              <div class="input">
+                <i class="fa-regular fa-calendar"></i>
+                <input id="birthdate" type="date" required autocomplete="bday">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="phone">Phone number</label>
+              <div class="input">
+                <i class="fa-solid fa-phone"></i>
+                <input id="phone" type="tel" placeholder="e.g. 20 123 456" autocomplete="tel">
+              </div>
+            </div>
+          </div>
+
+          <!-- Department + Level -->
+          <div class="row reveal" style="--i:7">
+            <div class="field">
+              <label class="label" for="department">University department</label>
+              <div class="input">
+                <i class="fa-solid fa-building-columns"></i>
+                <select id="department" name="department" required>
+                  <option value="" disabled selected>Select department</option>
+                  <option value="media-engineering">Media Engineering</option>
+                  <option value="media-communication">Media Communication</option>
+                  <option value="video-games-dev">Video Games Development</option>
+                  <option value="visuals-audio-3d">Visuals, Audio &amp; 3D Design</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="level">University level</label>
+              <div class="input">
+                <i class="fa-solid fa-layer-group"></i>
+                <select id="level" name="level" required>
+                  <option value="" disabled selected>Select level</option>
+                  <optgroup label="Licence">
+                    <option value="L1">L1</option>
+                    <option value="L2">L2</option>
+                    <option value="L3">L3</option>
+                  </optgroup>
+                  <optgroup label="Master">
+                    <option value="M1">M1</option>
+                    <option value="M2">M2</option>
+                  </optgroup>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Passwords -->
+          <div class="row row--last reveal" style="--i:8">
             <div class="field">
               <label class="label" for="password">Password</label>
               <div class="input">
                 <i class="fa-solid fa-lock"></i>
-                <input id="password" type="password" placeholder="Create a password" autocomplete="new-password">
-                <button type="button" class="eye" aria-label="Show password">
-                  <i class="fa-regular fa-eye-slash"></i>
+                <input
+                  id="password"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  placeholder="Create a password"
+                  autocomplete="new-password">
+                <button
+                  type="button"
+                  class="eye"
+                  (click)="togglePassword()"
+                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  [attr.aria-pressed]="showPassword()">
+                  <i class="fa-regular"
+                    [class.fa-eye]="showPassword()"
+                    [class.fa-eye-slash]="!showPassword()"></i>
                 </button>
               </div>
             </div>
@@ -112,17 +193,28 @@
               <label class="label" for="confirmPassword">Confirm password</label>
               <div class="input">
                 <i class="fa-solid fa-lock"></i>
-                <input id="confirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password">
-                <button type="button" class="eye" aria-label="Show password">
-                  <i class="fa-regular fa-eye-slash"></i>
+                <input
+                  id="confirmPassword"
+                  [type]="showConfirmPassword() ? 'text' : 'password'"
+                  placeholder="Re-enter password"
+                  autocomplete="new-password">
+                <button
+                  type="button"
+                  class="eye"
+                  (click)="toggleConfirmPassword()"
+                  [attr.aria-label]="showConfirmPassword() ? 'Hide password' : 'Show password'"
+                  [attr.aria-pressed]="showConfirmPassword()">
+                  <i class="fa-regular"
+                    [class.fa-eye]="showConfirmPassword()"
+                    [class.fa-eye-slash]="!showConfirmPassword()"></i>
                 </button>
               </div>
             </div>
           </div>
 
-          <p class="hint reveal" style="--i:7">Use at least 8 characters, including a number and a symbol.</p>
+          <p class="hint reveal" style="--i:9">Use at least 8 characters, including a number and a symbol.</p>
 
-          <label class="terms reveal" style="--i:8">
+          <label class="terms reveal" style="--i:10">
             <input type="checkbox" name="terms">
             <span class="terms__box"></span>
             <span class="terms__text">
@@ -130,12 +222,12 @@
             </span>
           </label>
 
-          <button type="submit" class="btn-primary reveal" style="--i:9">
+          <button type="submit" class="btn-primary reveal" style="--i:11">
             <span>Create Account</span>
             <i class="fa-solid fa-arrow-right"></i>
           </button>
 
-          <p class="login-line reveal" style="--i:10">
+          <p class="login-line reveal" style="--i:12">
             Already have an account? <a href="/login">Login</a>
           </p>
         </form>
